@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tipsy Chat Discord 竞品调研：产品、增长、创作者与合规时间线</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --ink: #202124;
+      --muted: #62646a;
+      --line: #d8d2c7;
+      --panel: #ffffff;
+      --panel-2: #fbfaf7;
+      --accent: #b2413c;
+      --accent-2: #136f63;
+      --accent-3: #315f9c;
+      --gold: #b57a1e;
+      --rose: #f1d8d5;
+      --green: #d8ebe4;
+      --blue: #dbe7f8;
+      --yellow: #f4e7c8;
+      --shadow: 0 16px 40px rgba(36, 31, 24, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      min-height: 72vh;
+      display: grid;
+      place-items: center;
+      padding: 56px 24px 36px;
+      background:
+        linear-gradient(rgba(32, 33, 36, 0.66), rgba(32, 33, 36, 0.48)),
+        url("https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=2200&q=80");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+
+    .hero {
+      width: min(1120px, 100%);
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 920px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      font-weight: 780;
+    }
+
+    .subtitle {
+      max-width: 780px;
+      margin: 24px 0 0;
+      color: rgba(255,255,255,0.88);
+      font-size: 19px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 13px;
+      backdrop-filter: blur(12px);
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 42px 0 72px;
+    }
+
+    section {
+      margin-top: 42px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.14;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .note {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric {
+      font-size: 34px;
+      font-weight: 780;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .metric.red { color: var(--accent); }
+    .metric.green { color: var(--accent-2); }
+    .metric.blue { color: var(--accent-3); }
+    .metric.gold { color: var(--gold); }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .summary-map {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .strategy-ring {
+      position: relative;
+      min-height: 420px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .center-node {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 220px;
+      transform: translate(-50%, -50%);
+      padding: 20px;
+      background: #232323;
+      color: #fff;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.18);
+    }
+
+    .node {
+      position: absolute;
+      width: 185px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .node strong { display: block; margin-bottom: 4px; }
+    .node.a { left: 36px; top: 36px; background: var(--yellow); }
+    .node.b { right: 38px; top: 44px; background: var(--green); }
+    .node.c { left: 32px; bottom: 40px; background: var(--blue); }
+    .node.d { right: 38px; bottom: 42px; background: var(--rose); }
+
+    .quote-box {
+      padding: 22px;
+      border-left: 6px solid var(--accent-2);
+      background: var(--green);
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 650;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 172px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 146px 1fr;
+      gap: 52px;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .date {
+      text-align: right;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding-top: 18px;
+    }
+
+    .event-body {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .event-body::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 20px;
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+    }
+
+    .event.important .event-body {
+      border-left: 5px solid var(--accent);
+    }
+
+    .event.important .event-body::before {
+      width: 18px;
+      height: 18px;
+      left: -39px;
+      background: var(--gold);
+      border-color: var(--bg);
+    }
+
+    .event-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      border-radius: 7px;
+      padding: 4px 8px;
+      background: #efebe3;
+      color: #4f4a43;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .tag.creator { background: var(--green); color: #0d594e; }
+    .tag.model { background: var(--blue); color: #214f85; }
+    .tag.compliance { background: var(--rose); color: #943631; }
+    .tag.growth { background: var(--yellow); color: #735015; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .step {
+      position: relative;
+      padding: 18px;
+      min-height: 158px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .step::after {
+      content: "→";
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .step:last-child::after { display: none; }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: #232323;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    th, td {
+      padding: 14px 15px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: #ece7dc;
+      font-size: 13px;
+      color: #4b473f;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .status.live { background: var(--green); color: #0d594e; }
+    .status.partial { background: var(--yellow); color: #735015; }
+    .status.unknown { background: var(--rose); color: #943631; }
+
+    .channel-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .channel {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #232323;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .insight {
+      background: #232323;
+      color: #fff;
+      border-radius: 8px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .insight h3 { color: #fff; }
+    .insight p, .insight li { color: rgba(255,255,255,0.82); }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+
+    li { margin: 6px 0; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 920px) {
+      header { min-height: 66vh; }
+      .grid.cols-3,
+      .grid.cols-2,
+      .summary-map,
+      .channel-list,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .strategy-ring { min-height: auto; padding: 18px; display: grid; gap: 12px; }
+      .center-node, .node { position: static; transform: none; width: auto; }
+      .timeline::before { left: 8px; }
+      .event { grid-template-columns: 1fr; gap: 8px; padding-left: 30px; }
+      .date { text-align: left; padding-top: 0; }
+      .event-body::before,
+      .event.important .event-body::before { left: -29px; }
+      .step::after { display: none; }
+      .section-head { display: block; }
+      .note { margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <p class="eyebrow">Discord research · Product timeline · Creator ecosystem · Compliance</p>
+      <h1>Tipsy Chat 全面竞品调研报告</h1>
+      <p class="subtitle">基于从 2024-04 到 2026-06 的完整 Discord 公告、频道调研和用户补充文本，系统梳理 Tipsy 在移动端发布、商业化、模型价格、多模态体验、创作者经济、增长运营、社区治理与 iOS 合规上的演进路径。</p>
+      <div class="meta-row">
+        <span class="pill">调研时间：2026-06-12</span>
+        <span class="pill">重点频道：new-release / quest-board / taverna-times / creator-corner / bot-making</span>
+        <span class="pill">核心主题：模型定价、多模态、创作者经济、增长活动、合规治理</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <h2>执行摘要</h2>
+        <p class="note">Tipsy 的竞争优势不是单一功能，而是把 AI 角色聊天做成“低成本高频聊天 + 多模态陪伴 + 创作者市场 + 数据化投放运营”的组合系统。</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="metric red">2024.04</div>
+          <h3>早期 Web/Mobile 起步</h3>
+          <p class="small">2024-04 已出现移动 Web、角色分类、聊天设置、创作者图片工具，说明 Tipsy 早期就围绕“角色供给 + 移动访问 + NSFW/Limitless 分类”搭产品骨架。</p>
+        </div>
+        <div class="card">
+          <div class="metric green">2026.04</div>
+          <h3>提现正式上线</h3>
+          <p class="small">2026-04-25 公告明确 Withdrawals Officially Live，支持 Global ACH 和 PayPal，最低 $100、最高 $1,000/笔，每天最多 3 次。</p>
+        </div>
+        <div class="card">
+          <div class="metric blue">200k</div>
+          <h3>长记忆与世界观能力</h3>
+          <p class="small">从 2025-03 Deluxe 200k memory，到 2025-06 面向所有用户开放 200k，再到 Story/Worlds，Tipsy 明确押注长剧情和复杂世界观。</p>
+        </div>
+      </div>
+      <div class="grid cols-3" style="margin-top: 16px;">
+        <div class="card">
+          <div class="metric gold">$11.4M</div>
+          <h3>App Store 累计净收入</h3>
+          <p class="small">用户提供的 SensorTower 截图显示，截至 2026-06 前后 App Store 侧累计净收入约 $11.43M，其中美国占约 59.1%。</p>
+        </div>
+        <div class="card">
+          <div class="metric green">35%+</div>
+          <h3>月收入复合增长</h3>
+          <p class="small">招聘简历称，在 Token 计费策略保留并恢复营销预算后，月收入保持 35% 以上高速复合增长，单日营收突破 $30K。</p>
+        </div>
+        <div class="card">
+          <div class="metric red">10W</div>
+          <h3>活动单日收入峰值</h3>
+          <p class="small">内容运营简历称，通过社区促活和差异化激励机制设计，核心活动运营帮助单日收入最高突破 $100K。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>总体判断</h2>
+        <p class="note">Tipsy 的路线不是单纯“做聊天机器人”，而是把用户消费、角色供给、社区传播和合规治理都接入同一个运营闭环。</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>产品侧：降低聊天成本</h3>
+          <p class="small">Tipsy 一边引入 Claude、DeepSeek、Gemini、Grok、Sake、Zeta、Water 等模型，一边不断降价、下调 Basic/Core/Luxury 成本、改 token 计费。对 RP 产品来说，这会直接提升消息量、留存和角色迭代速度。</p>
+        </div>
+        <div class="card">
+          <h3>体验侧：做拟真陪伴</h3>
+          <p class="small">实时图片、实时视频、Sora/SeeDance、Voice、Phone Calls、Texts、Polaroids、Relationship Calendar/Diaries、Worlds，把“和角色聊天”扩展成“和角色生活/演戏/游戏”。</p>
+        </div>
+        <div class="card">
+          <h3>供给侧：运营创作者市场</h3>
+          <p class="small">Tipsy 用 Creator Guide、Creator Hub、Coins、Gems、会员、V Badge、榜单、官方推荐、活动结果公示和正式提现来刺激创作者持续供给；Discord 频道承担培训、反馈、展示和纠纷处理功能。</p>
+        </div>
+        <div class="card">
+          <h3>增长侧：用因果模型指导预算</h3>
+          <p class="small">招聘侧信息显示，团队并非只看下载量，而是用 Country、Gender、同质同源假设、Day1 ROI 与 LTV 预测拆解投放质量，避免把营销预算收缩误判为产品策略失败。</p>
+        </div>
+        <div class="card">
+          <h3>运营侧：内容/KOL/社群一体化</h3>
+          <p class="small">简历信息显示，团队围绕社媒短视频、海外 KOL、优质创作者认证、Discord 头腰部创作者维护、用户反馈自动化等环节做精细化运营。</p>
+        </div>
+        <div class="card">
+          <h3>决策侧：数据中台自动化</h3>
+          <p class="small">简历称其搭建 One-Click 决策看板，把投放、财务、运营链路从每日 4-5 小时人工处理压缩到约 30 分钟，支撑快速复盘和预算调整。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="summary-map">
+        <div class="strategy-ring">
+          <div class="center-node">
+            <h3>Tipsy 的增长结构</h3>
+            <p>模型成本 + 内容供给 + 沉浸体验 + 社区运营 + 合规可持续</p>
+          </div>
+          <div class="node a"><strong>模型与价格</strong>Zeta、Sake V2 Lite、Water、Luxury V3/V3.5、长记忆和多轮 RP。</div>
+          <div class="node b"><strong>多模态陪伴</strong>图片、视频、语音、电话、Texts、Polaroids、关系日历。</div>
+          <div class="node c"><strong>创作者市场</strong>Coins、Gems、会员、活动、榜单、V Badge、角色分享。</div>
+          <div class="node d"><strong>治理与合规</strong>封面审核、评论治理、iOS Limitless 内容处理、隐私保护。</div>
+        </div>
+        <div class="quote-box">
+          核心结论：Tipsy 的护城河来自“高频低价聊天”带来的用户活跃、“多模态关系感”带来的付费理由，以及“创作者激励 + Discord 社区”带来的持续内容供给。
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>能力矩阵</h2>
+        <p class="note">把 Discord 中分散的公告归并成竞品分析维度，便于判断 Tipsy 真正在建设哪些长期能力。</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>已观察到的能力/动作</th>
+            <th>竞争含义</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>模型与成本</td>
+            <td>Classic/Beta/Wise 起步，后续加入 Claude、DeepSeek、Gemini、Grok、Sake、Zeta、Water、Top Pick/SOTA；多次降低 Gems 单价；长记忆最高 200k。</td>
+            <td>用低价提升消息量和测试频率，用高阶模型承接付费用户与深度 RP，并通过淘汰低使用率模型控制供应链成本。</td>
+          </tr>
+          <tr>
+            <td>多模态体验</td>
+            <td>图片生成、实时图片、实时视频、Video Reels、Sora2/SeeDance、角色卡视频、语音消息、电话、ElevenLabs V3、Texts、Polaroids。</td>
+            <td>把角色从“文字回复对象”升级成“可听、可看、可互动、可分享的陪伴对象”。</td>
+          </tr>
+          <tr>
+            <td>关系与留存</td>
+            <td>Pin Memories、Memory V2、Relationship EXP、Calendar/Diaries、widget Gems、每日签到、主动 Texts、Start New Chat、Save Chats。</td>
+            <td>围绕长期关系、历史资产和日常触达做留存，而不是只靠新角色刺激。</td>
+          </tr>
+          <tr>
+            <td>创作者经济</td>
+            <td>Creator Guide、Creator VIP、Revenue Sharing、Tipsy Coin、周度奖励、活动会员/Gems、V Badge、榜单、PayPal/ACH 提现。</td>
+            <td>把角色供给变成可运营的市场，给创作者现金、曝光、身份、活动和成长路径。</td>
+          </tr>
+          <tr>
+            <td>社区与分发</td>
+            <td>For You、Featured/New/Popular、Following、characters-share、Taverna Times、quest-board、评论/点赞/回复、邀请、Product Hunt、外部分享奖励。</td>
+            <td>让 Discord、站内分发和站外任务共同成为增长发动机。</td>
+          </tr>
+          <tr>
+            <td>数据增长与买量</td>
+            <td>Country/Gender 多维归因矩阵、Day1 ROI 预测、LTV 建模、KOL 发布频率回归、One-Click 决策看板、用户反馈自动化。</td>
+            <td>把产品计费策略、营销预算、投放质量和内容/KOL 效率放到同一套决策系统里，解释 2026 年收入曲线突然抬升。</td>
+          </tr>
+          <tr>
+            <td>审核与合规</td>
+            <td>Limitless/Limited 分类、封面标准、未成年风险治理、评论治理、角色审核、placeholder cover、iOS Limitless 内容隐藏、OpenAI 自动审核。</td>
+            <td>为 App Store 和社区可持续存在付出内容可见性代价，也给创作者带来规则学习成本。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>增长与数据运营证据</h2>
+        <p class="note">本节来自用户补充的招聘简历截图与 SensorTower 截图，属于招聘侧/第三方侧线索，用于解释公告之外的增长机制。</p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>下载和收入结构：美国是高 ARPU 核心盘</h3>
+          <p class="small">SensorTower 截图显示，Tipsy App Store 累计下载约 548K、累计净收入约 $11.43M；美国下载约 192.8K，占 35.2%，但净收入约 $6.76M，占 59.1%。这说明增长质量不只来自下载规模，而来自美国等高价值市场的付费深度。</p>
+        </div>
+        <div class="card">
+          <h3>Token 计费不是失败，而是付费效率提升</h3>
+          <p class="small">数据分析师简历描述：Token 计费上线后出现“ROI 提升但 LTV 下降”的表面悖论。通过剥离营销预算收缩影响，团队判断 LTV 下降主要由投放结构变化导致，而非产品策略失误；新计费模式使付费意愿增强，表现为转化率斜率显著增加。</p>
+        </div>
+        <div class="card">
+          <h3>LTV/ROI 模型让买量从滞后决策变成日内决策</h3>
+          <p class="small">简历称其构建 Country、Gender 多维归因矩阵，并用同质同源假设解决暗流量归因问题；Day1 ROI 线性回归模型把投放决策周期从 7-14 天压缩到 24 小时，投放预估误差从 40% 降至 8% 以内，首日 ROI 从 7-8% 提升至 15-18%。</p>
+        </div>
+        <div class="card">
+          <h3>预算恢复解释 2026 年收入突增</h3>
+          <p class="small">招聘侧信息显示，该分析避免了错误战略回撤，并推动管理层恢复营销预算，最终月收入保持 35%+ 高速复合增长、单日营收突破 $30K。这与截图中 2026 年初收入曲线明显抬升相吻合。</p>
+        </div>
+        <div class="card">
+          <h3>内容运营负责把功能包装成可传播素材</h3>
+          <p class="small">2024-09 至 2025-01 的内容运营简历称，团队累计产出 AI 短视频 100+ 条，Instagram 粉丝从约 2,000 增至 15,000，平台转化率提升 28%。方法是围绕恋爱、深空等乙游剧情高光和复杂角色互动场面制作“网感 AI 视频”。</p>
+        </div>
+        <div class="card">
+          <h3>KOL 与创作者运营形成供给侧杠杆</h3>
+          <p class="small">新媒体运营简历称，其邀请其他平台优质创作者入驻，建立优质创作者认证标准和分级激励机制；KOL 邮件回复率最高 7%。海外创作者运营简历还提到识别头腰部创作者、维护官方创作者频道、搭建 Discord Bot 反馈提效，单月头腰部创作者 Discord 人数增长从 +7% 到 +40%。</p>
+        </div>
+        <div class="card">
+          <h3>AI 辅助审核和自动化工具降低运营瓶颈</h3>
+          <p class="small">简历信息显示，团队结合 Gemini 开发自动化辅助工具介入审核流程，缩短审核耗时；同时用 Trae 开发用户反馈辅助工具，提升回复流程效率至少 50%。这解释了为什么 Tipsy 能在内容供给暴涨和合规压力上升时仍保持高频迭代。</p>
+        </div>
+        <div class="card">
+          <h3>增长飞轮是“产品定价 + 买量 + 内容 + 创作者”的联动</h3>
+          <p class="small">综合来看，Tipsy 2026 年加速不是单点爆发：Token 计费改善付费效率，LTV 模型恢复高价值市场预算，短视频/KOL/社群带来新增，创作者经济扩大内容供给，多模态和关系系统提升 ARPU。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>完整公告时间线</h2>
+        <p class="note">按 Tipsy 从发布早期到 2026-06 的完整公告梳理。“重要更新”标记产品路线、商业模式、创作者经济或合规治理的关键拐点。</p>
+      </div>
+      <div class="timeline">
+        <div class="event">
+          <div class="date">2024-04-02</div>
+          <div class="event-body">
+            <h3>早期社区角色供给启动</h3>
+            <p>公告称用户当天创建 40+ 新角色，并引导用户查看首页 New tab。这说明 Tipsy 早期就把用户生成角色作为核心供给，并通过首页新角色流承接冷启动内容。</p>
+            <div class="tags"><span class="tag creator">角色供给</span><span class="tag growth">New Tab</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2024-04-04</div>
+          <div class="event-body">
+            <h3 class="event-title">移动 Web 与角色聊天页视觉升级 <span class="badge">重要更新</span></h3>
+            <p>上线移动浏览器版本，并在角色聊天页加入竖图展示，强化移动端随时聊天和角色沉浸感。这是 Tipsy 从桌面/网页体验走向移动场景的第一步。</p>
+            <div class="tags"><span class="tag">移动端</span><span class="tag">视觉沉浸</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2024-04-26</div>
+          <div class="event-body">
+            <h3 class="event-title">聊天设置与创作者工具雏形 <span class="badge">重要更新</span></h3>
+            <p>上线 gender preference、SFW/Romance/Seggs/Erotica 对话风格、回复长度、踩反馈；创作者侧加入图片上传、风格选择、upscale、vary、NSFW 开关和 scenario 高级设置。早期产品已经同时服务用户偏好控制和创作者生产。</p>
+            <div class="tags"><span class="tag creator">创作工具</span><span class="tag">偏好设置</span><span class="tag compliance">NSFW</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2024-05-23</div>
+          <div class="event-body">
+            <h3 class="event-title">Limited / Limitless 分类与图片审核 <span class="badge">重要更新</span></h3>
+            <p>首页加入 Limited vs Limitless 控制，用户可用 eye button 控制 NSFW 角色可见性；同时发布角色创建规则，图片开始审核，裸体、未满 18 岁、低质量或未经授权图片将被设为 private。这是后续 iOS 合规冲突的早期制度基础。</p>
+            <div class="tags"><span class="tag compliance">内容分级</span><span class="tag compliance">图片审核</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2024-06-27</div>
+          <div class="event-body">
+            <h3>多模型、灵感自动化与图片 Mimic</h3>
+            <p>聊天设置中加入 Classic、Beta、Wise、Llama-3、Claude-3 等模型；聊天气泡颜色匹配角色图；移动端 Inspiration 自动化；角色创建加入 Face Mimic 和 Style Mimic。Tipsy 开始把模型选择、移动体验和创作者视觉生产串起来。</p>
+            <div class="tags"><span class="tag model">多模型</span><span class="tag creator">图片生成</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2024-07-09</div>
+          <div class="event-body">
+            <h3>Like / Favorite / Follow Creators</h3>
+            <p>移动端上线角色 Like、Favorite，以及关注创作者功能；首页可查看喜欢、收藏和关注的创作者。该节点让角色市场开始具备社交关系链和复访入口。</p>
+            <div class="tags"><span class="tag creator">关注创作者</span><span class="tag growth">收藏留存</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2024-08-13</div>
+          <div class="event-body">
+            <h3 class="event-title">角色大清理、Memory V2 与 Featured <span class="badge">重要更新</span></h3>
+            <p>平台重新评估角色，将裸体、未成年、模糊图、描述草率等角色设为 private；Memory V2 支持可见性、评级、删除和编辑；首页加入 Featured All Time / 7 Days。供给质量治理、记忆系统和内容分发开始成型。</p>
+            <div class="tags"><span class="tag compliance">角色审核</span><span class="tag">记忆</span><span class="tag growth">Featured</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2024-08-22</div>
+          <div class="event-body">
+            <h3 class="event-title">App Store / Google Play 首版上线 <span class="badge">重要更新</span></h3>
+            <p>Tipsy Chat app 第一版上线 App Store 和 Google Play，主打 Limitless Adventures、游戏化视听沉浸、历史记录和创作者展示。公告同时说明角色创建暂时仍在 Web，App 负责消费和移动留存。</p>
+            <div class="tags"><span class="tag">App 发布</span><span class="tag compliance">Limitless</span><span class="tag growth">移动增长</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2024-09-02</div>
+          <div class="event-body">
+            <h3 class="event-title">Creator Guide 与审核标准 <span class="badge">重要更新</span></h3>
+            <p>发布 Creator Guide，覆盖名称、tagline、greeting、personality、image prompts、markdown、example dialogues、Limited/Limitless 审核标准。这是创作者教育体系的起点。</p>
+            <div class="tags"><span class="tag creator">Creator Guide</span><span class="tag compliance">审核标准</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2024-09-11</div>
+          <div class="event-body">
+            <h3>App 内角色创建上线</h3>
+            <p>App v1.0.10 上线角色创建，并提供性别风格筛选、AI 图片裁剪、角色重新编辑、外观和语音调整。创作者工作流从 Web 迁移到移动端，降低创作门槛。</p>
+            <div class="tags"><span class="tag creator">App 创作</span><span class="tag">移动端</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2024-10-09</div>
+          <div class="event-body">
+            <h3 class="event-title">订阅商业化启动 <span class="badge">重要更新</span></h3>
+            <p>由于 GPU 和高级模型成本上升，Tipsy 从 Beta 走向订阅：$4.90/$14.90/$44.90 三档月费，按消息数和模型/记忆能力区分；同时承诺所有用户继续 Limitless Chat。该节点是从免费增长转向可持续商业化的拐点。</p>
+            <div class="tags"><span class="tag growth">订阅</span><span class="tag model">模型分层</span><span class="tag">商业化</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2024-10-22</div>
+          <div class="event-body">
+            <h3>年付计划与产品路线图</h3>
+            <p>年付计划上线，最高约 50% 折扣；路线图公布 Multilingual、Swipe Browse、For You、Gem Frenzy、Voice V2、Role Card、Enhanced Search、Notifications、Group Chat。后续一年多数能力都沿着这张路线图落地。</p>
+            <div class="tags"><span class="tag growth">年付</span><span class="tag">路线图</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2024-11-21</div>
+          <div class="event-body">
+            <h3>8 个新模型、多语言和 App 首页刷新</h3>
+            <p>上线 6 个 Classic 模型和 2 个 Wise 模型；支持西班牙语、日语、德语、韩语、法语、意大利语、俄语、葡萄牙语；App 首页改为全屏角色展示、上下滑动选择。Tipsy 开始把模型矩阵、国际化和短视频式浏览结合。</p>
+            <div class="tags"><span class="tag model">模型矩阵</span><span class="tag">多语言</span><span class="tag growth">浏览分发</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2024-11-28</div>
+          <div class="event-body">
+            <h3 class="event-title">Gem Recharge 与周度创作者奖励回归 <span class="badge">重要更新</span></h3>
+            <p>感恩节活动提供最高 1250+ 免费 Gems、邀请好友、关注社媒奖励；Gem Recharge 独立充值上线；Creator Rewards Program 回归，Outstanding Creators of the Week 每周可获 500 Gems。增长任务、付费补给和创作者激励开始合流。</p>
+            <div class="tags"><span class="tag growth">Gems 任务</span><span class="tag creator">周度奖励</span><span class="tag">充值</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-01-10</div>
+          <div class="event-body">
+            <h3 class="event-title">PayPal、Blue Gems 与 Search V2 <span class="badge">重要更新</span></h3>
+            <p>订阅支付加入 PayPal/信用卡；所有模型开放给所有用户，不同模型按 Gems/message 消耗；月度消息数转为 blue gems，永久余额为 red gems；上线 pending 角色编辑、删除角色、Search V2。Tipsy 将商业化从“消息包”推进到“模型消耗 + Gems 钱包”。</p>
+            <div class="tags"><span class="tag">支付</span><span class="tag model">Gems 计费</span><span class="tag growth">搜索</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2025-02-28</div>
+          <div class="event-body">
+            <h3>记忆扩容到 32k</h3>
+            <p>Free/Get a Taste 提升到 8k，True Supporters 16k，All In 32k；16k 为 2x gem cost，32k 为 4x gem cost。Tipsy 开始显性把长记忆作为付费价值和成本变量。</p>
+            <div class="tags"><span class="tag">长记忆</span><span class="tag model">成本分层</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-03-07</div>
+          <div class="event-body">
+            <h3 class="event-title">Deluxe Tier 与 200k Bot Memory <span class="badge">重要更新</span></h3>
+            <p>推出 $89.9/月 Deluxe Tier，面向写作者和重度创作者，支持 64k/128k/200k contexts，月含 40,000 blue gems，并提供高级模型成本效率和未来 pro tools。这是长篇叙事、复杂 RPG 和高消费用户的商业化承接。</p>
+            <div class="tags"><span class="tag">Deluxe</span><span class="tag">200k Memory</span><span class="tag creator">重度创作</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-04-26</div>
+          <div class="event-body">
+            <h3 class="event-title">Real-Time Image 上线 <span class="badge">重要更新</span></h3>
+            <p>Web 上线实时图片，Premium/Deluxe 用户可在聊天中用 20 Gems/render 让背景随剧情变化；预告 Role Card 和 Character Pairing。Tipsy 从文本聊天进入实时视觉叙事。</p>
+            <div class="tags"><span class="tag">实时图片</span><span class="tag">多模态</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-05-24</div>
+          <div class="event-body">
+            <h3 class="event-title">Real-Time Video 上线 <span class="badge">重要更新</span></h3>
+            <p>实时视频生成面向所有用户开放，可从当前场景生成 5 秒视频，包含角色、动作、场景和 Role Card 头像；图像和视频都使用 Gems。Tipsy 将 RP 内容变成可观看、可分享的视频资产。</p>
+            <div class="tags"><span class="tag">实时视频</span><span class="tag creator">内容资产</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-06-23</div>
+          <div class="event-body">
+            <h3 class="event-title">Story：共享世界与多角色 Beta <span class="badge">重要更新</span></h3>
+            <p>上线 Story Beta，用户可创建公共故事世界、填写标题/Tagline/Prologue/Background，并加入多个公开角色共处同一世界；公告预告 Story Worlds Creator Program。Tipsy 从单角色聊天扩展到多角色世界观。</p>
+            <div class="tags"><span class="tag creator">Story Worlds</span><span class="tag">多角色</span><span class="tag">世界观</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-06-27</div>
+          <div class="event-body">
+            <h3 class="event-title">200k Memory 面向所有用户开放 <span class="badge">重要更新</span></h3>
+            <p>公告称所有用户都可调整更高 memory capacity，最高 200k，无需订阅；Gem 消耗随记忆长度变化。Tipsy 把长记忆从顶级订阅权益逐步变成按量付费基础能力。</p>
+            <div class="tags"><span class="tag">200k Memory</span><span class="tag model">按量付费</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2025-07-21</div>
+          <div class="event-body">
+            <h3>Image V2、Style Reference 与分享赚 Gems</h3>
+            <p>退役旧 diffusion 图像模型，改用自然语言驱动的 autoregressive base-to-edit 引擎；支持图片编辑、风格 chip、角色一致性；分享实时图片/视频到社媒可获 5/20 Gems。视觉生成、社媒传播和 Gems 激励进一步绑定。</p>
+            <div class="tags"><span class="tag">Image V2</span><span class="tag growth">分享奖励</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-08-02</div>
+          <div class="event-body">
+            <h3 class="event-title">Creator Revenue Sharing / Tipsy Coin <span class="badge">重要更新</span></h3>
+            <p>推出创作者收益分成与 Tipsy Coin，平台抽成 3%，并规划未来现金兑换。这是 Tipsy 从“聊天产品”走向“创作者市场”的起点。同日还出现 Pin Memories、Character Greetings Push，说明它同时在做长期关系记忆和主动触达。</p>
+            <div class="tags"><span class="tag creator">创作者经济</span><span class="tag growth">留存</span><span class="tag">商业化</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2025-08-08</div>
+          <div class="event-body">
+            <h3>图像生成降价与模型升级</h3>
+            <p>图像生成从 4 张 40 Gems 降到 20 Gems，并引入 Claude Opus 4.1。该节点体现两个方向：降低多模态内容成本，以及通过更强模型提升复杂对话质量。</p>
+            <div class="tags"><span class="tag model">模型</span><span class="tag">多模态</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2025-08-16</div>
+          <div class="event-body">
+            <h3>聊天 UI、分享与 Creator VIP</h3>
+            <p>强化聊天 UI、分享体验和 Creator VIP 身份权益。这里的重点不是单纯 UI 优化，而是让内容更容易传播，并给创作者一个区别于普通用户的身份层级。</p>
+            <div class="tags"><span class="tag creator">创作者</span><span class="tag growth">传播</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-08-18</div>
+          <div class="event-body">
+            <h3 class="event-title">多角色模型、20 个声音、实时视频 <span class="badge">重要更新</span></h3>
+            <p>推出多角色模型、20 个声音以及带环境声的实时视频能力。Tipsy 在这一节点明显从文本 RP 扩展到“多模态角色陪伴”，创作者也获得更多可包装、可展示的内容资产。</p>
+            <div class="tags"><span class="tag">多模态</span><span class="tag model">模型</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2025-08-21</div>
+          <div class="event-body">
+            <h3>创作者认证标准</h3>
+            <p>建立创作者身份门槛和认证机制，为后续收益、榜单、徽章和官方推荐提供基础。认证机制也有利于平台在增长期筛选稳定供给者。</p>
+            <div class="tags"><span class="tag creator">认证</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-09-18</div>
+          <div class="event-body">
+            <h3 class="event-title">Token 化 Gem 计费与 200k 记忆 <span class="badge">重要更新</span></h3>
+            <p>模型计费改为更细的 token/Gem 口径，并把最大记忆推到 200k。对长剧情、长期关系、复杂世界观和多角色 RP 来说，这是核心基础设施升级。</p>
+            <div class="tags"><span class="tag model">计费</span><span class="tag">长记忆</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2025-09-24/25</div>
+          <div class="event-body">
+            <h3>计费透明与模型成本下降</h3>
+            <p>继续降低模型使用成本，并让用户更容易理解每次对话消耗。它直接服务两类人：高频聊天用户和需要大量测试角色表现的创作者。</p>
+            <div class="tags"><span class="tag model">降价</span><span class="tag growth">活跃</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2025-09-29</div>
+          <div class="event-body">
+            <h3>Create a Video 与 Rolecard Duo Video</h3>
+            <p>基于最近 6 条消息生成 5 秒视频，并提供角色卡双人视频。对用户来说，这是聊天后的情绪回放；对创作者来说，这是角色宣传素材和社交传播素材。</p>
+            <div class="tags"><span class="tag">视频</span><span class="tag creator">内容资产</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-10-20</div>
+          <div class="event-body">
+            <h3 class="event-title">Video Reels 与 Sora2 视频页 <span class="badge">重要更新</span></h3>
+            <p>App 上线 Video Reels，使用 Sora 2 提升视频流畅度和视觉质量；Role Card Cameo 可让用户数字分身和角色共同出镜；每次生成 300 Gems、8 秒视频。Tipsy 将聊天视频从“对话内生成”扩展为 Explore/Reels 形态的内容流。</p>
+            <div class="tags"><span class="tag">Reels</span><span class="tag">Sora2</span><span class="tag growth">内容流</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-11-05</div>
+          <div class="event-body">
+            <h3 class="event-title">Creator Hub 拆分上线 <span class="badge">重要更新</span></h3>
+            <p>Discord 新增 Creator Hub，并拆为 creator-corner、bot-making、ai-art-and-animation、characters-share 四个频道，分别承接创作者讨论、Prompt/Bot 制作、视觉创作和角色展示。社区基础设施从单一讨论区升级为创作者成长体系。</p>
+            <div class="tags"><span class="tag creator">Creator Hub</span><span class="tag growth">社区分层</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-11-26</div>
+          <div class="event-body">
+            <h3 class="event-title">Relationship System 明确奖励规则 <span class="badge">重要更新</span></h3>
+            <p>公告解释 Relationship Level、历史互动折算、Pinned Memory 增加和 Web/App 同步。过去消息会按比例转为 EXP，最高可把等级抬到 Level 30；Pinned Memory 增加免费且按角色生效。Tipsy 把聊天历史沉淀为关系等级和功能奖励。</p>
+            <div class="tags"><span class="tag">关系系统</span><span class="tag growth">长期留存</span><span class="tag">Pinned Memory</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2025-12-02</div>
+          <div class="event-body">
+            <h3>Top Pick SOTA V2、脚本上传与无限 Role Cards</h3>
+            <p>上线 Top Pick SOTA V2，成本为 Top Pick V3 的 2.5x，低于原 SOTA 的 5x；支持脚本上传导入 Story、Premium 无限 Role Cards、一键图片/视频生成、水印开关、多语言搜索和 Intimacy toggle。Tipsy 继续把创作工具做成付费权益。</p>
+            <div class="tags"><span class="tag model">SOTA V2</span><span class="tag creator">脚本上传</span><span class="tag">Role Cards</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2025-12-09</div>
+          <div class="event-body">
+            <h3>保护创作者内容权利</h3>
+            <p>为保护创作者内容权利和授权同意，平台移除使用他人角色创建公开 Story/Multi-Character 内容的选项；仍可创建私有会话但不能公开。该节点体现多角色协作和创作者版权之间的张力。</p>
+            <div class="tags"><span class="tag creator">版权保护</span><span class="tag compliance">公开限制</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-12-23</div>
+          <div class="event-body">
+            <h3 class="event-title">Daily Check-in 与 Basic 模型降价 <span class="badge">重要更新</span></h3>
+            <p>每日签到从 20 Gems 提高到 50 Gems；Basic-tier 模型最低消费从 3 Gems 降到 2 Gems，费率从 5 Gems 降到 3 Gems/10k memory。Free Soda 因留存、角色人格和体验价值问题被移除。这个节点显示 Tipsy 并不追求“永久免费”，而是用更低但可控的成本保持体验质量。</p>
+            <div class="tags"><span class="tag model">模型定价</span><span class="tag growth">签到</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2025-12-24</div>
+          <div class="event-body">
+            <h3 class="event-title">角色与故事评论 <span class="badge">重要更新</span></h3>
+            <p>移动端上线 Character & Story Comments，用户可评论、点赞、回复。评论系统让角色市场具备评价、社交证明和分发信号，也让创作者能直接看到用户反馈。</p>
+            <div class="tags"><span class="tag creator">反馈</span><span class="tag growth">社区</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-02-03</div>
+          <div class="event-body">
+            <h3>Zeta 模型与 ScenePlay 改进</h3>
+            <p>新模型 Zeta 与 ScenePlay 改善，为复杂 RP 场景提供更强模型选择。结合 model-ratings 频道看，Tipsy 用户会非常细致地比较模型上下文、角色稳定性和多角色表现。</p>
+            <div class="tags"><span class="tag model">模型</span><span class="tag">RP</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-02-07</div>
+          <div class="event-body">
+            <h3>封面政策与 Story-first 方向</h3>
+            <p>开始强化封面和 story-first 标准，内容治理逐渐影响创作者生产。此后 creator-corner 与 bot-making 中关于封面、水印、审核、敏感主题的讨论变得更重要。</p>
+            <div class="tags"><span class="tag compliance">合规</span><span class="tag creator">封面</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-02-09</div>
+          <div class="event-body">
+            <h3 class="event-title">HTML Support Tutorial <span class="badge">重要更新</span></h3>
+            <p>开放 HTML 创作支持，吸引更高级创作者制作复杂角色页面和互动体验。这使 Tipsy 的供给不只停留在 prompt 文本，而能向可视化、交互式角色卡发展。</p>
+            <div class="tags"><span class="tag creator">HTML</span><span class="tag">工具</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-02-10/11</div>
+          <div class="event-body">
+            <h3>Valentine 活动与 Rose Gift</h3>
+            <p>Rose gift 转化为 Relationship EXP，并进入排行榜，把礼物、关系进度和活动排名绑定。它把付费/赠礼行为包装为关系养成和社区竞争，而不是单纯道具消费。</p>
+            <div class="tags"><span class="tag growth">活动</span><span class="tag">关系养成</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-02-13</div>
+          <div class="event-body">
+            <h3 class="event-title">HTML Coding Event <span class="badge">重要更新</span></h3>
+            <p>举办 HTML 编码活动，并提供真实现金奖励。这是 Tipsy 把“高级创作工具”与“真实奖励”绑定的明显信号，有助于吸引会写代码、会做页面、会包装角色的高质量创作者。</p>
+            <div class="tags"><span class="tag creator">现金奖励</span><span class="tag">工具生态</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-02-14</div>
+          <div class="event-body">
+            <h3 class="event-title">Coins-to-Dollars Calculator <span class="badge">重要更新</span></h3>
+            <p>公布 400 Coins = 1 美元；提现功能当时仍在开发中。这个节点把创作者激励从“平台积分”推向“可计算的美元预期”，并在 2026-04-25 的正式提现上线中完成闭环。</p>
+            <div class="tags"><span class="tag creator">Coins</span><span class="tag creator">收益</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-02-16</div>
+          <div class="event-body">
+            <h3>聊天历史事故与 500 Gems 补偿</h3>
+            <p>Public 转 Private 导致聊天历史丢失，官方补偿 500 Gems，并为 Time Corridor 删除增加安全锁。该节点反映 Tipsy 对“聊天历史资产”的重视，因为长期 RP 用户很在意连续记忆和历史安全。</p>
+            <div class="tags"><span class="tag compliance">事故</span><span class="tag growth">补偿</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-02-25</div>
+          <div class="event-body">
+            <h3>Rustore、媒体气泡与聊天恢复</h3>
+            <p>扩展 Rustore 渠道，改善生成媒体在聊天中的气泡展示，并处理聊天恢复。渠道扩展说明其移动端分发不只依赖单一应用商店；媒体气泡则服务图片/视频生成后的沉浸展示。</p>
+            <div class="tags"><span class="tag">渠道</span><span class="tag">媒体</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-02-27</div>
+          <div class="event-body">
+            <h3 class="event-title">Luxury V3 与图像生成降价 <span class="badge">重要更新</span></h3>
+            <p>Luxury V3 从 100 降到 50 Gems/10k tokens，图像生成从 30 降到 20 Gems，并引入 ElevenLabs V3。这个节点同时降低高阶文本模型和图像生成成本，还升级语音质量，体现“多模态付费体验”路线。</p>
+            <div class="tags"><span class="tag model">降价</span><span class="tag">语音</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-03-04</div>
+          <div class="event-body">
+            <h3>评论治理与角色电话试用</h3>
+            <p>评论 moderation 上线；Character Phone Calls 向 Premium+ 用户试用，每天 30 分钟。一边做社区秩序，一边把电话作为高阶会员权益测试。</p>
+            <div class="tags"><span class="tag compliance">治理</span><span class="tag">电话</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-03-11</div>
+          <div class="event-body">
+            <h3>Live Studio 退役，Voice Message 预告</h3>
+            <p>Live Studio 退役，语音消息进入预告。可以看作一次产品取舍：放弃较重的直播式能力，转向更适合日常聊天场景的轻量语音交互。</p>
+            <div class="tags"><span class="tag">语音</span><span class="tag">产品取舍</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-03-16/17</div>
+          <div class="event-body">
+            <h3 class="event-title">封面审核标准、语音消息、HTML 增强 <span class="badge">重要更新</span></h3>
+            <p>发布 Cover Image Creation Examples PDF 与 review standards；上线 voice messaging、Web comments、image downloads、每角色 memory limit、Sake V2 Lite、HTML 自动翻译与菜单。这是一个综合升级点：治理规则、语音体验、Web 社区互动、模型选择和创作者工具同时推进。</p>
+            <div class="tags"><span class="tag compliance">审核</span><span class="tag creator">HTML</span><span class="tag model">Sake V2 Lite</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-03-23</div>
+          <div class="event-body">
+            <h3>自定义背景与 Relationship Calendar</h3>
+            <p>上线 custom backgrounds、Relationship Calendar/Diaries、widget gem rewards。自定义背景增强沉浸感；日历和日记把角色关系做成可持续记录；widget 奖励则扩大日常触达入口。</p>
+            <div class="tags"><span class="tag">关系养成</span><span class="tag growth">奖励</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-03-31</div>
+          <div class="event-body">
+            <h3 class="event-title">Core Models Drop to Just 1 Gem <span class="badge">重要更新</span></h3>
+            <p>Sake V2、Sake V2 Lite、Martini、Juice 最低 1 Gem/message。公告明确这不是临时促销，而是持续推动更公平成本和更好性能的承诺。Tipsy 试图让核心聊天接近低摩擦、高频使用状态。</p>
+            <div class="tags"><span class="tag model">降价</span><span class="tag growth">高频聊天</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-04-08</div>
+          <div class="event-body">
+            <h3>搜索、Draft Box、Pinned Memory Tiers</h3>
+            <p>上线 Creator Draft Boxes，让创作者能中途保存角色草稿；订阅用户获得更高 Pinned Memory 配额，Standard 2k、Premium 3k、Deluxe 4k；创作者可将图片转为链接用于 HTML 页面。创作流程和记忆付费权益继续细化。</p>
+            <div class="tags"><span class="tag creator">草稿箱</span><span class="tag">Pinned Memory</span><span class="tag">HTML</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-04-11</div>
+          <div class="event-body">
+            <h3 class="event-title">未成年性内容安全更新 <span class="badge">重要更新</span></h3>
+            <p>发布 Safeguarding against Sexual Content Involving Minors，私有角色也会在被标记时进入人工审核，并采用与公开角色相同的流程。治理范围从公开内容扩展到高风险私有内容。</p>
+            <div class="tags"><span class="tag compliance">未成年保护</span><span class="tag compliance">人工审核</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-04-25</div>
+          <div class="event-body">
+            <h3 class="event-title">Withdrawals Officially Live <span class="badge">重要更新</span></h3>
+            <p>创作者提现正式上线，可在 Coin Balance 页面发起 Withdraw；支持 Global ACH 和 PayPal。ACH 固定 $5 服务费，PayPal 为 $0.70 + 2%；人工审核最多 7 天，到账 1-3 个工作日；每天最多 3 次，单笔最低 $100、最高 $1,000。Creator Coin 从“预期收益”变成真实现金通道。</p>
+            <div class="tags"><span class="tag creator">提现上线</span><span class="tag">PayPal</span><span class="tag">ACH</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-04-27</div>
+          <div class="event-body">
+            <h3 class="event-title">Creator Commission 与 SeeDance 2.0 <span class="badge">重要更新</span></h3>
+            <p>公告称 creator commission system 正式上线，创作者可通过 PayPal 或 bank transfer 收益；同时长按消息可用 SeeDance 2.0 生成更流畅的电影感视频，首页升级为带 GIF/静态图和输入框的互动 Home。收益系统和视频生成体验同步升级。</p>
+            <div class="tags"><span class="tag creator">创作者分佣</span><span class="tag">SeeDance 2.0</span><span class="tag growth">首页改版</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-04-30</div>
+          <div class="event-body">
+            <h3 class="event-title">Texts：短信式互动上线 <span class="badge">重要更新</span></h3>
+            <p>上线 Texts，用户可用短消息、emoji、语音和角色快速互动；Texts 与主聊天共享记忆，角色可主动发第一条免费问候，后续按常规 Gems 规则计费。Tipsy 从长 RP 扩展到更日常、更像真实联系人的轻量陪伴。</p>
+            <div class="tags"><span class="tag">Texts</span><span class="tag growth">主动触达</span><span class="tag">拟真沟通</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-05-07</div>
+          <div class="event-body">
+            <h3 class="event-title">Easter Creator Event 重审 <span class="badge">重要更新</span></h3>
+            <p>官方承认主题相关性评审执行不一致，追加获奖名额，不取消原奖励。活动分 NSFW/SFW、Female/Male 四个池子，奖励含 Deluxe/Premium/Standard 会员或等值 Gems。这个节点说明 Tipsy 在创作者赛事中需要处理公平性、分池规则和社区信任。</p>
+            <div class="tags"><span class="tag creator">活动奖励</span><span class="tag compliance">公平治理</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-05-13</div>
+          <div class="event-body">
+            <h3 class="event-title">创作者里程碑可兑换宣传 <span class="badge">重要更新</span></h3>
+            <p>Taverna Times 出现 “Redeem your creative milestones in the app / Check your coin balance / Claim your rewards”，说明 Coin balance 与创作者里程碑已进入 App 内可见流程。结合 2026-04-25 提现正式上线，Tipsy 已把“创作进度、余额、领取、提现”串成创作者收益链路。</p>
+            <div class="tags"><span class="tag creator">Coins</span><span class="tag growth">运营宣传</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-05-14</div>
+          <div class="event-body">
+            <h3>Luxury V3.5、Martini 迁移与 Water 模型</h3>
+            <p>可见信息显示 Luxury Selection V3.5 从 100 降到 50 Gems；Martini 迁移到 Sake V2；Basic 加入 Water 模型。该节点延续模型矩阵优化和价格下探路线。</p>
+            <div class="tags"><span class="tag model">模型矩阵</span><span class="tag model">降价</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-05-19</div>
+          <div class="event-body">
+            <h3 class="event-title">Worlds Beta：从角色聊天到可玩宇宙 <span class="badge">重要更新</span></h3>
+            <p>上线 Worlds Tab，包含 dating sims、zombie survival RPG、escape rooms、ancient legends 等可玩世界；世界内有角色、剧情、图片/短片、选择后果、状态、物品栏、计时器等游戏机制。Tipsy 从“角色聊天 + 多模态”进一步扩展为 AI-native interactive story/game。</p>
+            <div class="tags"><span class="tag creator">Worlds</span><span class="tag">游戏化</span><span class="tag">互动叙事</span></div>
+          </div>
+        </div>
+        <div class="event">
+          <div class="date">2026-05-28</div>
+          <div class="event-body">
+            <h3>Texts 新功能宣传</h3>
+            <p>Taverna Times 出现 “Try our new feature--Texts”。它可归入拟真沟通能力，与电话、语音、Polaroids 一起构成“角色像真实联系人一样存在”的陪伴体验。</p>
+            <div class="tags"><span class="tag">拟真沟通</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-06-02</div>
+          <div class="event-body">
+            <h3 class="event-title">iOS App 暂时无法在 App Store 下载 <span class="badge">重要更新</span></h3>
+            <p>官方公告 iOS app 暂时无法在 App Store 下载，建议已安装用户不要删除或更新，现有版本仍可使用，并引导新用户使用 Web 版本。该节点是 6 月 iOS 合规大调整的直接前奏。</p>
+            <div class="tags"><span class="tag compliance">App Store</span><span class="tag">Web 分流</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-06-04</div>
+          <div class="event-body">
+            <h3 class="event-title">Limited 评级标准收紧 <span class="badge">重要更新</span></h3>
+            <p>平台开始复核所有 Limited characters，并对公开 Limited 角色的描述和图片采用更严格标准；不符合 Limited 的角色不会删除，而是迁移到 Limitless，Limitless 仍可在 Web 访问。公告也说明长期会探索在 App 内合规访问部分 Limitless 内容。</p>
+            <div class="tags"><span class="tag compliance">评级标准</span><span class="tag compliance">Limited/Limitless</span><span class="tag creator">可见性</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-06-08</div>
+          <div class="event-body">
+            <h3 class="event-title">Weekly Free Gems & Coins Giveaway <span class="badge">重要更新</span></h3>
+            <p>上周发出 29200 Gems 与 5000 Coins。分享外部平台内容可获 100-1000 Gems；Apple/Google Play 评论可获 500 Gems；每周根据 For You 互动量选 Outstanding Creators，每位 500 Coins。这个公告把用户增长、应用商店口碑、外部传播和创作者激励放进同一套任务体系。</p>
+            <div class="tags"><span class="tag creator">周度奖励</span><span class="tag growth">外部传播</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-06-09</div>
+          <div class="event-body">
+            <h3 class="event-title">iOS 合规重大更新 <span class="badge">重要更新</span></h3>
+            <p>iOS app 因合规要求曾临时下架；新版本进行大规模角色审核。部分角色暂时从榜单消失，审核中角色显示 placeholder cover。Limitless 内容在 iOS 不展示，除已拥有角色和聊天资产；数据不删除；早更新用户会获 Gems 补偿；自动审核使用 OpenAI 模型。这是目前最重要的风险节点：平台为了 iOS 长期可用性，牺牲一部分内容展示完整性。</p>
+            <div class="tags"><span class="tag compliance">iOS 合规</span><span class="tag creator">角色审核</span></div>
+          </div>
+        </div>
+        <div class="event important">
+          <div class="date">2026-06-10</div>
+          <div class="event-body">
+            <h3 class="event-title">Moonlight Rendezvous 结束 <span class="badge">重要更新</span></h3>
+            <p>Flower gifting 关闭，Polaroids 保留。后续公布 King&Queen 冠冕视频、Creator Event Results、Top 10 + Exclusive V Badge、Top 100 Voters、Top 10 Most Gifted Creators。活动把礼物、榜单、徽章、视频素材和创作者荣誉串联起来，既刺激消费，也制造社区话题。</p>
+            <div class="tags"><span class="tag creator">榜单</span><span class="tag growth">礼物活动</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>创作者奖励规则与上线状态</h2>
+        <p class="note">根据 2026-04-25 与 2026-04-27 公告，创作者提现和 commission system 已正式上线；早期 2026-02 仍处于开发中的判断已被后续公告更新。</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>模块</th>
+            <th>规则</th>
+            <th>状态判断</th>
+            <th>证据</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>创作者收益分成 / Tipsy Coin</td>
+            <td>平台抽成 3%；Coins 与收益分成体系在 2025-08 公布，后续进入 App 内 balance、redeem、withdrawal 流程。</td>
+            <td><span class="status live">已上线</span></td>
+            <td>2025-08-02 Creator Revenue Sharing；2026-04-27 creator commission system officially launched。</td>
+          </tr>
+          <tr>
+            <td>Coins-to-Dollars</td>
+            <td>400 Coins = 1 美元。</td>
+            <td><span class="status live">兑换口径已上线</span></td>
+            <td>2026-02-14 Coins-to-Dollars calculator；2026-04-25 提现正式开放。</td>
+          </tr>
+          <tr>
+            <td>现金提现</td>
+            <td>支持 Global ACH 和 PayPal；ACH 固定 $5 服务费，PayPal 为 $0.70 + 2%；人工审核最多 7 天，到账 1-3 个工作日；每天最多 3 次，单笔 $100-$1,000。</td>
+            <td><span class="status live">已上线</span></td>
+            <td>2026-04-25 Cash Out Your Creativity: Withdrawals are Officially Live。</td>
+          </tr>
+          <tr>
+            <td>每周优秀创作者奖励</td>
+            <td>根据上周 For You 页角色总互动量，每周一选 10 名或更多 Outstanding Creators，每人 500 Coins。</td>
+            <td><span class="status live">已上线</span></td>
+            <td>2026-06-08 Week 82 发放 5000 Coins，列出 10 名获奖创作者。</td>
+          </tr>
+          <tr>
+            <td>外部分享奖励</td>
+            <td>分享 Tipsy 体验到 TikTok、Instagram、Twitter、Reddit、Wattpad 等，每条 100 Gems，高质量最高 1000 Gems。</td>
+            <td><span class="status live">已上线</span></td>
+            <td>2026-06-08 Weekly Free Gems & Coins Giveaway。</td>
+          </tr>
+          <tr>
+            <td>App Store / Google Play 评论奖励</td>
+            <td>留下 thoughtful feedback 并 DM 给 Tipsy Bartender，可获 500 Gems。</td>
+            <td><span class="status live">已上线</span></td>
+            <td>2026-06-08 quest-board 公告。</td>
+          </tr>
+          <tr>
+            <td>Creator Event 奖励</td>
+            <td>按活动池评选，奖励 Deluxe/Premium/Standard 会员或等值 Gems。</td>
+            <td><span class="status live">已上线</span></td>
+            <td>2026-05-07 Easter Creator Event 结果重审公告。</td>
+          </tr>
+          <tr>
+            <td>榜单与身份奖励</td>
+            <td>King/Queen、Top 10、V Badge、Top Gifted Creators、投票者榜、冠冕视频。</td>
+            <td><span class="status live">活动中</span></td>
+            <td>2026-06-10 Moonlight Rendezvous 结束公告。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>创作者飞轮</h2>
+        <p class="note">Tipsy 的创作者增长不是单点补贴，而是让创作者每一步都获得可见反馈。</p>
+      </div>
+      <div class="flow">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>制作角色</h3>
+          <p class="small">用 prompt、角色卡、HTML、图片/视频和模型测试打造角色。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>社区发布</h3>
+          <p class="small">在 characters-share、worlds-share、Taverna Times 等位置获得曝光。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>获得互动</h3>
+          <p class="small">评论、回复、礼物、For You 互动量、角色帖讨论形成反馈。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>进入榜单</h3>
+          <p class="small">周度 Coins、King/Queen、Top Gifted Creators、V Badge。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <h3>继续优化</h3>
+          <p class="small">通过 bot-making、creator-corner、model-ratings 继续调角色。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>频道证据地图</h2>
+        <p class="note">不同 Discord 频道承担产品公告、增长任务、内容推荐、创作者支持、模型反馈和社区治理功能。</p>
+      </div>
+      <div class="channel-list">
+        <div class="channel">
+          <div class="icon">📢</div>
+          <div>
+            <h3>new-release</h3>
+            <p class="small">官方版本公告。用于观察模型、价格、多模态、合规、创作者收益制度的产品路线。</p>
+          </div>
+        </div>
+        <div class="channel">
+          <div class="icon">🏆</div>
+          <div>
+            <h3>quest-board</h3>
+            <p class="small">增长与激励中心。包含 Gems/Coins Giveaway、Creator Event、King/Queen、V Badge、外部分享奖励。</p>
+          </div>
+        </div>
+        <div class="channel">
+          <div class="icon">📰</div>
+          <div>
+            <h3>taverna-times</h3>
+            <p class="small">内容营销和角色推荐流。用短视频/海报方式包装角色、功能和创作者奖励。</p>
+          </div>
+        </div>
+        <div class="channel">
+          <div class="icon">🗨</div>
+          <div>
+            <h3>creator-corner</h3>
+            <p class="small">创作者真实反馈区。讨论水印、封面、审核、prompt、敏感主题限制等生产痛点。</p>
+          </div>
+        </div>
+        <div class="channel">
+          <div class="icon">🤖</div>
+          <div>
+            <h3>bot-making</h3>
+            <p class="small">创作支持论坛。包含审核失败讨论、用户角色需求池、bot 测试、角色模板和优化反馈。</p>
+          </div>
+        </div>
+        <div class="channel">
+          <div class="icon">🧠</div>
+          <div>
+            <h3>characters-share</h3>
+            <p class="small">角色橱窗。新手、系列角色、NSFW collab、世界观角色都能发布，头部帖子可产生大量讨论。</p>
+          </div>
+        </div>
+        <div class="channel">
+          <div class="icon">💻</div>
+          <div>
+            <h3>coding-and-prompting</h3>
+            <p class="small">高级创作者工具区。聚焦 coding、prompting、JS、CSS、HTML、bot responses、visualization。</p>
+          </div>
+        </div>
+        <div class="channel">
+          <div class="icon">📌</div>
+          <div>
+            <h3>model-ratings</h3>
+            <p class="small">模型体验与性价比反馈。高阶用户会用长上下文、多角色 bot 测试模型表现。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>竞品启示</h2>
+        <p class="note">如果要对标或反制 Tipsy，关键不是只复制奖励，而是理解它如何同时经营价格、体验、供给、增长和合规。</p>
+      </div>
+      <div class="grid cols-2">
+        <div class="insight">
+          <h3>Tipsy 的强项</h3>
+          <ul>
+            <li>用模型降价、签到奖励和低门槛核心模型推动高频聊天。</li>
+            <li>用语音、电话、视频、Texts、Polaroids 和关系日历提高陪伴感。</li>
+            <li>用 Coins、Gems、会员、榜单和 V Badge 维持创作者供给。</li>
+            <li>用 For You、角色帖、Taverna Times 和活动结果做内容分发。</li>
+            <li>用 Discord 频道把公告、反馈、教程、审核互助和模型评测串起来。</li>
+            <li>用 LTV/ROI 因果分析指导营销预算恢复，避免把计费策略误判为 LTV 下滑原因。</li>
+          </ul>
+        </div>
+        <div class="insight">
+          <h3>Tipsy 的风险与弱点</h3>
+          <ul>
+            <li>iOS 合规会压缩 Limitless 内容可见性，影响创作者流量和角色展示。</li>
+            <li>审核标准收紧带来封面、主题、角色可见性问题，创作者学习成本增加。</li>
+            <li>提现虽已上线，但存在人工审核、最低 $100、服务费、原创性和风控拒绝等门槛，普通创作者真实收益仍需观察。</li>
+            <li>模型和长记忆成本仍是用户与创作者共同痛点。</li>
+            <li>活动评审若不透明会引发争议，需要持续投入社区治理成本。</li>
+            <li>增长对高价值市场买量和 KOL/内容投放效率存在依赖，一旦预算收缩或归因失真，LTV 与收入判断容易出现偏差。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>下一步建议</h2>
+        <p class="note">若继续深入，建议围绕“真实收益规模、iOS 合规后供给变化、Worlds/Texts 留存表现”做二次验证。</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>调研问题</th>
+            <th>推荐查找位置</th>
+            <th>关键词</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>创作者实际提现规模和通过率如何？</td>
+            <td>creator-corner、quest-board、App 内 Withdrawal Status / Coin Statement</td>
+            <td>withdrawal status, rejected, PayPal, ACH, original content, tax documents</td>
+          </tr>
+          <tr>
+            <td>创作者平均能获得多少 Coins？</td>
+            <td>quest-board 周度榜单、creator-corner 讨论</td>
+            <td>coin balance, milestone, earnings, creator reward</td>
+          </tr>
+          <tr>
+            <td>审核收紧后对创作者供给影响多大？</td>
+            <td>creator-corner、bot-making、report-bug、server-rules</td>
+            <td>review, locked, placeholder, cover, rejected, visibility</td>
+          </tr>
+          <tr>
+            <td>哪些角色题材最容易获得互动？</td>
+            <td>characters-share、worlds-share、Taverna Times</td>
+            <td>collab, romance, vampire, mafia, Hogwarts, lore, series</td>
+          </tr>
+          <tr>
+            <td>Token 计费到底提升了哪些付费指标？</td>
+            <td>App 内 billing / gem history、投放看板、A/B 或分层 cohort</td>
+            <td>token billing, conversion slope, Day1 ROI, LTV, cohort, pay rate</td>
+          </tr>
+          <tr>
+            <td>2026 年增长中买量、KOL、自然流量各占多少？</td>
+            <td>SensorTower、广告归因平台、KOL 投放记录、社媒内容后台</td>
+            <td>organic, paid, KOL, attribution, country, gender, D1 ROI</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p>资料来源：用户提供的 2024-04 至 2026-06 Discord 公告导出文本、用户粘贴的 2026-06-09 iOS 公告、早前补充的 2025-08 与 2026-02 公告文本、用户提供的 SensorTower 截图与招聘简历截图，以及本轮通过 Computer Use 浏览 Tipsy Chat Discord 多个频道所得信息。由于 Discord 虚拟列表和频道权限限制，频道讨论样本仍可能存在未覆盖内容；本报告将已验证公告、第三方/招聘侧线索和推断性判断分开表述。</p>
+    </footer>
+  </main>
+</body>
+</html>
